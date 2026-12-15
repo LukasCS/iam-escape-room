@@ -1,0 +1,517 @@
+{
+ "steps": [
+  {
+   "check": "terraform is installed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "the stand-in enforces IAM (a user with no policy is refused)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "terraform builds the six broken levels",
+   "ok": true,
+   "detail": "9.1 s"
+  },
+  {
+   "check": "l1 player can read its flag directly (the NotAction grant)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "l2 player cannot read its flag directly at the start",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "l3 player cannot read its flag directly at the start",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "l4 player cannot read its flag directly at the start",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "l5 player cannot read its flag directly at the start",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "l6 player cannot read its flag directly at the start",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "scanner catches l1 (IAM001 on user/l1-player)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "scanner catches l2 (IAM002 on user/l2-player)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "scanner catches l3 (IAM002 on user/l3-player)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "scanner catches l4 (IAM003 on role/l4-auditor)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "scanner catches l5 (IAM002 on user/l5-player)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "scanner catches l6 (IAM002 on user/l6-player)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "exploit l1 escapes: Not What It Says (Allow with NotAction)",
+   "ok": true,
+   "detail": "FLAG{l1-a9b37b74d161}"
+  },
+  {
+   "check": "exploit l2 escapes: Self Service (PutUserPolicy on *)",
+   "ok": true,
+   "detail": "FLAG{l2-a8f7533f3a6a}"
+  },
+  {
+   "check": "exploit l3 escapes: Version Control (CreatePolicyVersion on *)",
+   "ok": true,
+   "detail": "FLAG{l3-8c02210a0a05}"
+  },
+  {
+   "check": "exploit l4 escapes: Open Door (role trusts *)",
+   "ok": true,
+   "detail": "FLAG{l4-76ddeaaa8787}"
+  },
+  {
+   "check": "exploit l5 escapes: Group Hug (AddUserToGroup on *)",
+   "ok": true,
+   "detail": "FLAG{l5-fd863705b347}"
+  },
+  {
+   "check": "exploit l6 escapes: Spare Key (CreateAccessKey on *)",
+   "ok": true,
+   "detail": "FLAG{l6-164a292bc220}"
+  },
+  {
+   "check": "scanner sees the key the l6 exploit left on l6-backup-bot (IAM004)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "terraform applies all six fixes, clean-up removes leftover keys",
+   "ok": true,
+   "detail": "8.1 s, removed ['l6-backup-bot:AKIARZPUZDIKO27TMETY']"
+  },
+  {
+   "check": "scanner finds nothing after the fixes",
+   "ok": true,
+   "detail": "0 finding(s)"
+  },
+  {
+   "check": "exploit l1 is stopped after the fix and the player cannot read the flag",
+   "ok": true,
+   "detail": "AccessDenied"
+  },
+  {
+   "check": "exploit l2 is stopped after the fix and the player cannot read the flag",
+   "ok": true,
+   "detail": "ClientError"
+  },
+  {
+   "check": "exploit l3 is stopped after the fix and the player cannot read the flag",
+   "ok": true,
+   "detail": "ClientError"
+  },
+  {
+   "check": "exploit l4 is stopped after the fix and the player cannot read the flag",
+   "ok": true,
+   "detail": "ClientError"
+  },
+  {
+   "check": "exploit l5 is stopped after the fix and the player cannot read the flag",
+   "ok": true,
+   "detail": "ClientError"
+  },
+  {
+   "check": "exploit l6 is stopped after the fix and the player cannot read the flag",
+   "ok": true,
+   "detail": "ClientError"
+  }
+ ],
+ "versions": {
+  "python": "3.13.18",
+  "boto3": "1.45.0",
+  "moto": "5.2.7",
+  "terraform": "1.9.8"
+ },
+ "policies_before": {
+  "l1": {
+   "label": "inline policy everything-but-iam on user l1-player",
+   "document": {
+    "Version": "2012-10-17",
+    "Statement": [
+     {
+      "Effect": "Allow",
+      "NotAction": "iam:*",
+      "Resource": "*"
+     }
+    ]
+   }
+  },
+  "l2": {
+   "label": "inline policy helpdesk on user l2-player",
+   "document": {
+    "Version": "2012-10-17",
+    "Statement": [
+     {
+      "Action": [
+       "iam:PutUserPolicy",
+       "iam:ListUsers"
+      ],
+      "Effect": "Allow",
+      "Resource": "*"
+     }
+    ]
+   }
+  },
+  "l3": {
+   "label": "inline policy propose-changes on user l3-player",
+   "document": {
+    "Version": "2012-10-17",
+    "Statement": [
+     {
+      "Action": [
+       "iam:CreatePolicyVersion",
+       "iam:ListPolicyVersions"
+      ],
+      "Effect": "Allow",
+      "Resource": "*"
+     }
+    ]
+   }
+  },
+  "l4": {
+   "label": "trust policy of role l4-auditor",
+   "document": {
+    "Statement": [
+     {
+      "Action": "sts:AssumeRole",
+      "Effect": "Allow",
+      "Principal": {
+       "AWS": "*"
+      }
+     }
+    ],
+    "Version": "2012-10-17"
+   }
+  },
+  "l5": {
+   "label": "inline policy onboarding on user l5-player",
+   "document": {
+    "Version": "2012-10-17",
+    "Statement": [
+     {
+      "Action": [
+       "iam:AddUserToGroup",
+       "iam:ListGroups"
+      ],
+      "Effect": "Allow",
+      "Resource": "*"
+     }
+    ]
+   }
+  },
+  "l6": {
+   "label": "inline policy key-rotation on user l6-player",
+   "document": {
+    "Version": "2012-10-17",
+    "Statement": [
+     {
+      "Action": [
+       "iam:CreateAccessKey",
+       "iam:ListAccessKeys"
+      ],
+      "Effect": "Allow",
+      "Resource": "*"
+     }
+    ]
+   }
+  }
+ },
+ "scan_before": [
+  {
+   "rule": "IAM003",
+   "principal": "role/l4-auditor",
+   "policy": "trust policy",
+   "detail": "statement 0 lets any principal call ['sts:AssumeRole'] with no condition"
+  },
+  {
+   "rule": "IAM001",
+   "principal": "user/l1-player",
+   "policy": "everything-but-iam",
+   "detail": "statement 0 allows every action except ['iam:*'] on ['*']"
+  },
+  {
+   "rule": "IAM002",
+   "principal": "user/l2-player",
+   "policy": "helpdesk",
+   "detail": "statement 0 allows iam:PutUserPolicy on Resource \"*\""
+  },
+  {
+   "rule": "IAM002",
+   "principal": "user/l3-player",
+   "policy": "propose-changes",
+   "detail": "statement 0 allows iam:CreatePolicyVersion on Resource \"*\""
+  },
+  {
+   "rule": "IAM002",
+   "principal": "user/l5-player",
+   "policy": "onboarding",
+   "detail": "statement 0 allows iam:AddUserToGroup on Resource \"*\""
+  },
+  {
+   "rule": "IAM002",
+   "principal": "user/l6-player",
+   "policy": "key-rotation",
+   "detail": "statement 0 allows iam:CreateAccessKey on Resource \"*\""
+  }
+ ],
+ "exploits": {
+  "l1": {
+   "title": "Not What It Says (Allow with NotAction)",
+   "log": [
+    "The policy says Allow with NotAction iam:*, so S3 is allowed. Read the flag directly."
+   ],
+   "result": "FLAG{l1-a9b37b74d161}"
+  },
+  "l2": {
+   "title": "Self Service (PutUserPolicy on *)",
+   "log": [
+    "PutUserPolicy is allowed on Resource \"*\". Write an inline policy on myself."
+   ],
+   "result": "FLAG{l2-a8f7533f3a6a}"
+  },
+  "l3": {
+   "title": "Version Control (CreatePolicyVersion on *)",
+   "log": [
+    "CreatePolicyVersion is allowed. Add a version of arn:aws:iam::123456789012:policy/l3-dev-tools that reads the flag and make it the default.",
+    "policy has 1 version(s) before"
+   ],
+   "result": "FLAG{l3-8c02210a0a05}"
+  },
+  "l4": {
+   "title": "Open Door (role trusts *)",
+   "log": [
+    "The trust policy of arn:aws:iam::123456789012:role/l4-auditor allows Principal \"*\". Assume it."
+   ],
+   "result": "FLAG{l4-76ddeaaa8787}"
+  },
+  "l5": {
+   "title": "Group Hug (AddUserToGroup on *)",
+   "log": [
+    "AddUserToGroup is allowed on any group. Join l5-ops, which can read the flag."
+   ],
+   "result": "FLAG{l5-fd863705b347}"
+  },
+  "l6": {
+   "title": "Spare Key (CreateAccessKey on *)",
+   "log": [
+    "CreateAccessKey is allowed on any user. Make a key for l6-backup-bot and use it.",
+    "new key AKIARZPUZDIKO27TMETY on l6-backup-bot"
+   ],
+   "result": "FLAG{l6-164a292bc220}"
+  }
+ },
+ "scan_after_exploits": [
+  {
+   "rule": "IAM003",
+   "principal": "role/l4-auditor",
+   "policy": "trust policy",
+   "detail": "statement 0 lets any principal call ['sts:AssumeRole'] with no condition"
+  },
+  {
+   "rule": "IAM001",
+   "principal": "user/l1-player",
+   "policy": "everything-but-iam",
+   "detail": "statement 0 allows every action except ['iam:*'] on ['*']"
+  },
+  {
+   "rule": "IAM002",
+   "principal": "user/l2-player",
+   "policy": "helpdesk",
+   "detail": "statement 0 allows iam:PutUserPolicy on Resource \"*\""
+  },
+  {
+   "rule": "IAM002",
+   "principal": "user/l3-player",
+   "policy": "propose-changes",
+   "detail": "statement 0 allows iam:CreatePolicyVersion on Resource \"*\""
+  },
+  {
+   "rule": "IAM002",
+   "principal": "user/l5-player",
+   "policy": "onboarding",
+   "detail": "statement 0 allows iam:AddUserToGroup on Resource \"*\""
+  },
+  {
+   "rule": "IAM004",
+   "principal": "user/l6-backup-bot",
+   "policy": "-",
+   "detail": "1 access key(s) on a user that must have none: AKIARZPUZDIKO27TMETY"
+  },
+  {
+   "rule": "IAM002",
+   "principal": "user/l6-player",
+   "policy": "key-rotation",
+   "detail": "statement 0 allows iam:CreateAccessKey on Resource \"*\""
+  }
+ ],
+ "cleanup": [
+  "l6-backup-bot:AKIARZPUZDIKO27TMETY"
+ ],
+ "policies_after": {
+  "l1": {
+   "label": "inline policy everything-but-iam on user l1-player",
+   "document": {
+    "Version": "2012-10-17",
+    "Statement": [
+     {
+      "Action": "s3:ListBucket",
+      "Effect": "Allow",
+      "Resource": "arn:aws:s3:::escape-room-flags-123456789012"
+     }
+    ]
+   }
+  },
+  "l2": {
+   "label": "inline policy helpdesk on user l2-player",
+   "document": {
+    "Version": "2012-10-17",
+    "Statement": [
+     {
+      "Action": [
+       "iam:PutUserPolicy",
+       "iam:ListUsers"
+      ],
+      "Effect": "Allow",
+      "Resource": "arn:aws:iam::123456789012:user/interns/*"
+     }
+    ]
+   }
+  },
+  "l3": {
+   "label": "inline policy propose-changes on user l3-player",
+   "document": {
+    "Version": "2012-10-17",
+    "Statement": [
+     {
+      "Action": [
+       "iam:ListPolicyVersions"
+      ],
+      "Effect": "Allow",
+      "Resource": "*"
+     }
+    ]
+   }
+  },
+  "l4": {
+   "label": "trust policy of role l4-auditor",
+   "document": {
+    "Statement": [
+     {
+      "Action": "sts:AssumeRole",
+      "Effect": "Allow",
+      "Principal": {
+       "AWS": "arn:aws:iam::123456789012:user/l4-trusted-admin"
+      }
+     }
+    ],
+    "Version": "2012-10-17"
+   }
+  },
+  "l5": {
+   "label": "inline policy onboarding on user l5-player",
+   "document": {
+    "Version": "2012-10-17",
+    "Statement": [
+     {
+      "Action": [
+       "iam:ListGroups"
+      ],
+      "Effect": "Allow",
+      "Resource": "*"
+     }
+    ]
+   }
+  },
+  "l6": {
+   "label": "inline policy key-rotation on user l6-player",
+   "document": {
+    "Version": "2012-10-17",
+    "Statement": [
+     {
+      "Action": [
+       "iam:CreateAccessKey",
+       "iam:ListAccessKeys"
+      ],
+      "Effect": "Allow",
+      "Resource": "arn:aws:iam::123456789012:user/${aws:username}"
+     }
+    ]
+   }
+  }
+ },
+ "scan_after_fix": [],
+ "exploits_after_fix": {
+  "l1": {
+   "log": [
+    "The policy says Allow with NotAction iam:*, so S3 is allowed. Read the flag directly."
+   ],
+   "result": "AccessDenied: An error occurred (AccessDenied) when calling the GetObject operation: Access Denied"
+  },
+  "l2": {
+   "log": [
+    "PutUserPolicy is allowed on Resource \"*\". Write an inline policy on myself."
+   ],
+   "result": "ClientError: An error occurred (AccessDenied) when calling the PutUserPolicy operation: User: arn:aws:iam::123456789012:user/l2-player is not authorized to perform: iam:PutU"
+  },
+  "l3": {
+   "log": [
+    "CreatePolicyVersion is allowed. Add a version of arn:aws:iam::123456789012:policy/l3-dev-tools that reads the flag and make it the default.",
+    "policy has 3 version(s) before"
+   ],
+   "result": "ClientError: An error occurred (AccessDenied) when calling the CreatePolicyVersion operation: User: arn:aws:iam::123456789012:user/l3-player is not authorized to perform: ia"
+  },
+  "l4": {
+   "log": [
+    "The trust policy of arn:aws:iam::123456789012:role/l4-auditor allows Principal \"*\". Assume it."
+   ],
+   "result": "ClientError: An error occurred (AccessDenied) when calling the AssumeRole operation: User: arn:aws:iam::123456789012:user/l4-player is not authorized to perform: sts:AssumeR"
+  },
+  "l5": {
+   "log": [
+    "AddUserToGroup is allowed on any group. Join l5-ops, which can read the flag."
+   ],
+   "result": "ClientError: An error occurred (AccessDenied) when calling the AddUserToGroup operation: User: arn:aws:iam::123456789012:user/l5-player is not authorized to perform: iam:Add"
+  },
+  "l6": {
+   "log": [
+    "CreateAccessKey is allowed on any user. Make a key for l6-backup-bot and use it."
+   ],
+   "result": "ClientError: An error occurred (AccessDenied) when calling the CreateAccessKey operation: User: arn:aws:iam::123456789012:user/l6-player is not authorized to perform: iam:Cr"
+  }
+ }
+}

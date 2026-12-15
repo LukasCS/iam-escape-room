@@ -1,0 +1,25 @@
+:root { --bg:#0d1117; --panel:#161b22; --ink:#e6edf3; --muted:#8b949e; --border:#30363d; --red:#ff7b72; --green:#7ee787; --yellow:#e3b341; --blue:#79c0ff; }
+* { box-sizing:border-box; }
+html, body { margin:0; height:100%; overflow:hidden; background:var(--bg); color:var(--ink); font:14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+body { display:flex; flex-direction:column; }
+header { flex:none; padding:12px 20px 6px; }
+header h1 { margin:0; font-size:20px; }
+#sub { margin:4px 0 0; color:var(--muted); }
+nav { flex:none; display:flex; gap:8px; padding:10px 20px; border-bottom:1px solid var(--border); flex-wrap:wrap; }
+nav button { background:var(--panel); color:var(--ink); border:1px solid var(--border); border-radius:6px; padding:6px 10px; cursor:pointer; font:inherit; font-size:13px; }
+nav button.on { border-color:var(--blue); background:#1f2a37; }
+nav button .n { color:var(--yellow); font-weight:700; margin-right:6px; }
+nav button.summary { margin-left:auto; }
+main { flex:1; min-height:0; display:grid; grid-template-columns: 1fr 1.15fr; gap:14px; padding:14px 20px; }
+.panel { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:10px 14px; overflow:auto; min-height:0; }
+h2 { font-size:14px; margin:6px 0 6px; display:flex; gap:8px; align-items:center; }
+.tag { font-size:11px; font-weight:400; padding:1px 7px; border-radius:10px; }
+.tag.bad { background:#4c1d1d; color:var(--red); } .tag.good { background:#173a24; color:var(--green); }
+pre { margin:0 0 10px; font:12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space:pre-wrap; word-break:break-word; }
+#term { min-height:300px; }
+#term .cmd { color:var(--blue); } #term .ok { color:var(--green); } #term .no { color:var(--red); } #term .dim { color:var(--muted); } #term .warn { color:var(--yellow); }
+#play { margin-left:auto; background:#238636; color:#fff; border:0; border-radius:6px; padding:4px 12px; cursor:pointer; font:inherit; font-size:12px; }
+footer { flex:none; padding:8px 20px; color:var(--muted); font-size:12px; border-top:1px solid var(--border); }
+table { border-collapse:collapse; width:100%; font-size:13px; }
+td, th { border-bottom:1px solid var(--border); padding:5px 6px; text-align:left; vertical-align:top; }
+th { color:var(--muted); font-weight:500; }

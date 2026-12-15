@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IAM Escape Room · recorded run</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>IAM Escape Room</h1>
+  <p id="sub">Replay of one recorded run: six misconfigured IAM levels built by Terraform, broken, scanned, fixed.</p>
+</header>
+<nav id="levels"></nav>
+<main>
+  <section class="panel" id="config">
+    <h2>Misconfiguration <span class="tag bad">as built</span></h2>
+    <pre id="bad"></pre>
+    <h2>Fix <span class="tag good">fixed=["<span id="lvname"></span>"]</span></h2>
+    <pre id="good"></pre>
+  </section>
+  <section class="panel" id="term-wrap">
+    <h2>Run <button id="play">Replay</button></h2>
+    <pre id="term"></pre>
+  </section>
+</main>
+<footer id="foot"></footer>
+<script src="levels.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
