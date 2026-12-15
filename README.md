@@ -10,7 +10,7 @@ was tried first and does not enforce IAM (a user with no policy could still list
 it could not show an exploit or a fix. The Terraform and Python code are the code that would
 run against real AWS; only the endpoint changes.
 
-Replay of a real run: open `docs/index.html` (it is a static page, ready for GitHub Pages).
+**See it:** https://lukascs.github.io/iam-escape-room/ (a replay of a real run, step by step; the same page is `docs/index.html`).
 
 ## The six levels
 
@@ -50,15 +50,24 @@ terraform -chdir=infra apply -var 'fixed=["l1","l2","l3","l4","l5","l6"]'
 
 ## Measured
 
-All from one run of `python tools/prove.py` on 2026-12-15 (Linux container, 4 CPUs):
+`python tools/prove.py` on 2026-12-15, on two machines:
 
-- 30 of 30 checks passed.
-- Broken room: 6 of 6 levels escaped, 6 scanner findings.
-- Fixed room: 6 of 6 exploits stopped, 0 scanner findings.
-- `terraform apply` of the broken room 8.6 s, of the fixes 8.8 s; whole run 21.7 s.
-- The offline scanner tests: `PYTHONPATH=src python -m pytest -q` gives 8 passed.
+| | Linux container, 4 CPUs | Windows 11 laptop, Intel Core Ultra 9 275HX |
+|---|---:|---:|
+| Checks passed | 30 of 30 | 30 of 30 |
+| Broken room: levels escaped, scanner findings | 6 of 6, 6 | 6 of 6, 6 |
+| Fixed room: exploits stopped, scanner findings | 6 of 6, 0 | 6 of 6, 0 |
+| `terraform apply` of the broken room | 8.6 s | 7.1 s |
+| `terraform apply` of the fixes | 8.8 s | 7.0 s |
+| Whole run | 21.7 s | 25.2 s |
+| Versions | Python 3.13.18, Terraform 1.9.8, AWS provider 5.80.0 | Python 3.13.15, Terraform 1.17.3, AWS provider 5.100.0 |
 
-Tested with Python 3.13.18, boto3 1.45.0, moto 5.2.7, Terraform 1.9.8, AWS provider 5.80.0.
+Both with boto3 1.45.0 and moto 5.2.7. The offline scanner tests, `PYTHONPATH=src python -m pytest -q`, give
+8 passed on both.
+
+The first Windows run took 506.5 s, with 36.7 s for the second apply: every client called
+`http://localhost:5055`, Windows tried the IPv6 address `::1` first, where moto does not listen, and waited
+before falling back to IPv4 on each new connection. The endpoint is now `http://127.0.0.1:5055`.
 
 ## What moto does and does not check
 
@@ -72,9 +81,7 @@ not model the same way.
 ## Not run yet
 
 - Against real AWS: not run yet. Nothing was created in any AWS account.
-- The GitHub Actions workflow (`.github/workflows/ci.yml`): not run yet; there is no
-  repository on GitHub. The action commit SHAs in it were not checked against GitHub.
-- On Windows or macOS: not run yet.
+- On macOS: not run yet.
 
 ## Data
 

@@ -1,5 +1,5 @@
 variable "endpoint" {
-  description = "Empty for real AWS. For the moto stand-in: http://localhost:5055"
+  description = "Empty for real AWS. For the moto stand-in: http://127.0.0.1:5055"
   type        = string
   default     = ""
 }

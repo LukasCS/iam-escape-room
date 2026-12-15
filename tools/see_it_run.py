@@ -36,7 +36,7 @@ from escaperoom.exploits import EXPLOITS, TITLES, Session  # noqa: E402
 from escaperoom.scanner import format_findings, scan_account  # noqa: E402
 
 PORT = 5055
-ENDPOINT = f"http://localhost:{PORT}"
+ENDPOINT = f"http://127.0.0.1:{PORT}"
 INFRA = ROOT / "infra"
 LEVEL_RULE = {"l1": "IAM001", "l2": "IAM002", "l3": "IAM002", "l4": "IAM003", "l5": "IAM002", "l6": "IAM002"}
 LEVEL_PRINCIPAL = {"l1": "user/l1-player", "l2": "user/l2-player", "l3": "user/l3-player",
